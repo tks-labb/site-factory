@@ -17,7 +17,7 @@
   }
 
   // Hero monitor: cycle through sample shots with a running timecode
-  var scenes = document.querySelectorAll('.screen .scene'), labels = [['Drone flyover', 'Real estate'], ['Chef\'s feature', 'Restaurants'], ['Twilight exterior', 'Listing photos'], ['Event recap', 'Events'], ['Signature cocktails', 'Bars']];
+  var scenes = document.querySelectorAll('.screen .scene'), labels = [['Grand opening', 'Drone · Motor City Ice'], ['Content day', 'Hi-Lite Fresh Market'], ['Realtor brand video', 'Real estate'], ['Holiday Lights promo', 'Tapper\u2019s'], ['This or That', 'Birmingham Edition']];
   var si = 0, sbar = $('scene-bar'), htc = $('htc'), hf = 0;
   function show(n) {
     scenes[si].classList.remove('on'); si = n % scenes.length; scenes[si].classList.add('on');
