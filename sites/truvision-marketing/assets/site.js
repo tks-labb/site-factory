@@ -16,6 +16,19 @@
     setTimeout(function () { if (!done) ev.forEach(function (n) { window.addEventListener(n, out, { passive: true }); }); }, 300);
   }
 
+  // Hero monitor: cycle through sample shots with a running timecode
+  var scenes = document.querySelectorAll('.screen .scene'), labels = [['Drone flyover', 'Real estate'], ['Chef\'s feature', 'Restaurants'], ['Twilight exterior', 'Listing photos'], ['Event recap', 'Events'], ['Signature cocktails', 'Bars']];
+  var si = 0, sbar = $('scene-bar'), htc = $('htc'), hf = 0;
+  function show(n) {
+    scenes[si].classList.remove('on'); si = n % scenes.length; scenes[si].classList.add('on');
+    $('scene-t').textContent = labels[si][0]; $('scene-s').textContent = labels[si][1];
+    sbar.classList.remove('run'); void sbar.offsetWidth; sbar.classList.add('run');
+  }
+  if (scenes.length) {
+    sbar.classList.add('run');
+    if (!reduce) { setInterval(function () { show(si + 1); }, 3200); setInterval(function () { hf++; htc.textContent = '00:00:' + String(Math.floor(hf / 24) % 60).padStart(2, '0') + ':' + String(hf % 24).padStart(2, '0'); }, 1000 / 24); }
+  }
+
   // Reveal on scroll
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' }) : null;
   document.querySelectorAll('.rv').forEach(function (el) { io ? io.observe(el) : el.classList.add('in'); });
