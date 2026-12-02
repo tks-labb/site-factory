@@ -24,7 +24,7 @@
   if (!d.classList.contains('intro')) requestAnimationFrame(revealHero);
 
   // ---- Header: solid after scroll; mobile menu; sticky mobile CTA
-  var top = $('top'), mcta = document.querySelector('.m-cta'), quote = $('quote');
+  var top = $('top'), mcta = document.querySelector('.m-cta'), quote = $('quote') || $('apply');
   function onScroll() {
     var y = window.scrollY;
     top.classList.toggle('solid', y > 40);
@@ -41,7 +41,7 @@
   // ---- Subtle hero parallax, magnetic button, card tilt (no cursor glow)
   if (fine && !reduce) {
     var hero = document.querySelector('.hero'), art = document.querySelector('.hero-art');
-    hero.addEventListener('mousemove', function (e) {
+    if (hero && art) hero.addEventListener('mousemove', function (e) {
       var x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
       art.style.transform = 'translate(' + (x * -18) + 'px,' + (y * -14) + 'px)';
     });
@@ -74,6 +74,7 @@
   });
   document.addEventListener('click', function (e) { qa('.dd.open').forEach(function (dd) { if (!dd.contains(e.target)) { dd.classList.remove('open'); dd.querySelector('.dd-btn').setAttribute('aria-expanded', 'false'); } }); });
 
+  if ($('qform')) (function () {
   // ---- Quote form: multi-step, prefill from plan buttons
   var form = $('qform'), steps = qa('.qf', form), tabs = qa('.qf-steps span', form), cur = 0;
   function go(i) {
@@ -142,10 +143,36 @@
     pickPlan(n > 100000 ? 'Term Life' : 'Final Expense');
   });
 
+  })();
+
   // ---- How-it-works progress line
   var stepsEl = $('steps');
-  if (io) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { stepsEl.classList.add('go'); $('track-fill').style.width = '100%'; o.disconnect(); } }, { threshold: 0.4 }).observe(stepsEl);
+  if (!stepsEl) {} else if (io) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { stepsEl.classList.add('go'); $('track-fill').style.width = '100%'; o.disconnect(); } }, { threshold: 0.4 }).observe(stepsEl);
   else { stepsEl.classList.add('go'); }
+
+  // ---- Careers application (multipart so a resume can be attached)
+  var cf = $('cform');
+  if (cf) {
+    cf.phone.addEventListener('input', function () {
+      var v = cf.phone.value.replace(/\D/g, '').replace(/^1/, '').slice(0, 10);
+      cf.phone.value = v.length > 6 ? '(' + v.slice(0, 3) + ') ' + v.slice(3, 6) + '-' + v.slice(6) : v.length > 3 ? '(' + v.slice(0, 3) + ') ' + v.slice(3) : v;
+    });
+    qa('[data-role]').forEach(function (a) { a.addEventListener('click', function () { cf.role.value = a.dataset.role; }); });
+    cf.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var err = $('cerr'), okN = cf.name.value.trim().length > 1, okE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cf.email.value.trim()), okP = cf.phone.value.replace(/\D/g, '').length === 10;
+      var file = cf.resume.files[0], okF = !file || file.size < 8 * 1024 * 1024;
+      cf.name.classList.toggle('bad', !okN); cf.email.classList.toggle('bad', !okE); cf.phone.classList.toggle('bad', !okP);
+      if (!(okN && okE && okP && okF)) { err.textContent = !okF ? 'Please attach a resume under 8 MB.' : 'Please add your name, a valid email and a 10-digit phone number.'; err.hidden = false; return; }
+      err.hidden = true;
+      var b = cf.querySelector('[type=submit]'); b.disabled = true; b.textContent = 'Sending…';
+      fetch('/', { method: 'POST', body: new FormData(cf) })
+        .then(function (r) { if (!r.ok) throw 0; qa('.cf-body', cf).forEach(function (el) { el.hidden = true; }); var dn = $('cdone'); dn.hidden = false; dn.focus(); })
+        .catch(function () { b.disabled = false; b.textContent = 'Submit application'; err.textContent = "That didn't go through. Please try again."; err.hidden = false; });
+    });
+    var fileIn = cf.resume, fileLbl = $('file-name');
+    fileIn.addEventListener('change', function () { fileLbl.textContent = fileIn.files[0] ? fileIn.files[0].name : 'No file chosen'; });
+  }
 
   // ---- FAQ: one open at a time
   qa('.acc details').forEach(function (dt) { dt.addEventListener('toggle', function () { if (dt.open) qa('.acc details').forEach(function (o) { if (o !== dt) o.open = false; }); }); });

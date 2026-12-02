@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""Builds sites/forza-financial/careers.html, reusing the header and footer from index.html
+so both pages stay in sync.  Run:  python3 clients/forza-financial/build_careers.py"""
+import re
+from pathlib import Path
+
+SITE = Path(__file__).resolve().parents[2] / "sites" / "forza-financial"
+home = (SITE / "index.html").read_text()
+
+def cut(start, end):
+    a = home.index(start); b = home.index(end, a) + len(end)
+    return home[a:b]
+
+def relink(html):
+    # in-page anchors on the home page become links back to it
+    html = html.replace('href="#home"', 'href="index.html"')
+    return re.sub(r'href="#([\w-]+)"', r'href="index.html#\1"', html)
+
+header = relink(cut('<header class="top"', '</header>'))
+header = header.replace('<a href="careers.html">Careers</a>', '<a href="careers.html" aria-current="page">Careers</a>')
+footer = relink(cut('<footer>', '</footer>'))
+
+STATES = ["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","District of Columbia","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming"]
+states = "".join(f"<option>{s}</option>" for s in STATES)
+
+def ic(path): return f'<svg viewBox="0 0 24 24" aria-hidden="true">{path}</svg>'
+PERKS = [
+    (ic('<path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/>'), "Work that matters", "Every policy you write protects a family when they need it most."),
+    (ic('<path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/>'), "Focused product line", "Final expense, term life and IUL. Master three products instead of juggling twenty."),
+    (ic('<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M7 9v5c0 1.7 2.2 3 5 3s5-1.3 5-3V9"/>'), "Training & mentorship", "Learn the products, the process and the conversations from people who do it every day."),
+    (ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'), "Flexible schedule", "Build your business around your life, full-time or part-time."),
+    (ic('<path d="M12 2l3 6 6.5 1-4.7 4.6 1.1 6.4L12 17l-5.9 3 1.1-6.4L2.5 9 9 8z"/>'), "Room to grow", "A clear path from new agent to team leader as your book grows."),
+    (ic('<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/>'), "Tools & support", "Your own agent portal, plus a team behind you when you need answers."),
+]
+perks = "".join(f'<div class="perk rv"><div class="perk-ic">{i}</div><h3>{t}</h3><p>{d}</p></div>' for i, t, d in PERKS)
+
+body = f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Careers | Forza Financial</title>
+<meta name="description" content="Build a career protecting families with Forza Financial. We're looking for licensed life insurance agents and motivated people ready to get licensed.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="assets/favicon.png" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>(function(){{var d=document.documentElement,t='dark';d.classList.add('js');try{{t=localStorage.getItem('ff-theme')||'dark'}}catch(e){{}}d.dataset.theme=t}})();</script>
+</head>
+<body class="careers-page">
+
+{header}
+
+<main>
+<section class="hero phero" id="top-hero">
+  <div class="mesh" aria-hidden="true"><i class="m1"></i><i class="m2"></i></div>
+  <div class="hero-grain" aria-hidden="true"></div>
+  <div class="wrap phero-in">
+    <p class="eyebrow rv"><span class="dot"></span>Careers at Forza Financial</p>
+    <h1 class="rv">Build a career that <span class="metal">protects families.</span></h1>
+    <p class="lede rv">We're looking for driven people who want to help families get the life insurance they need, and build a business they're proud of along the way.</p>
+    <div class="ctas rv">
+      <a class="btn btn-red btn-lg mag" href="#apply">Apply now <span class="arr">→</span></a>
+      <a class="btn btn-ghost btn-lg" href="#roles">See open roles</a>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="mq-track">
+  <span>Now hiring</span><i>✦</i><span>Licensed agents</span><i>✦</i><span>Agents in training</span><i>✦</i><span>Final Expense · Term · IUL</span><i>✦</i><span>Flexible schedule</span><i>✦</i>
+  <span>Now hiring</span><i>✦</i><span>Licensed agents</span><i>✦</i><span>Agents in training</span><i>✦</i><span>Final Expense · Term · IUL</span><i>✦</i><span>Flexible schedule</span><i>✦</i>
+</div></div>
+
+<section class="coverage">
+  <div class="wrap">
+    <div class="sec-head center"><p class="kicker rv">Why Forza</p><h2 class="rv">Why agents choose Forza.</h2><p class="rv">Strength is in our name. We give our agents the focus, training and support to build something lasting.</p></div>
+    <div class="perks">{perks}</div>
+  </div>
+</section>
+
+<section class="compare" id="roles">
+  <div class="wrap">
+    <div class="sec-head center"><p class="kicker rv">Open roles</p><h2 class="rv">Find your place on the team.</h2></div>
+    <div class="roles">
+      <article class="role rv">
+        <div class="role-top"><span class="pill">Now hiring</span><span class="pill ghost">Remote / Field</span></div>
+        <h3>Licensed Life Insurance Agent</h3>
+        <p>Already licensed? Help families find the right final expense, term life and IUL coverage, with Forza's support behind you.</p>
+        <ul><li>Active life insurance license</li><li>Strong communication and follow-through</li><li>Self-motivated and coachable</li></ul>
+        <a class="card-cta" href="#apply" data-role="Licensed Life Insurance Agent">Apply for this role <span>→</span></a>
+      </article>
+      <article class="role rv">
+        <div class="role-top"><span class="pill">Now hiring</span><span class="pill ghost">Remote / Field</span></div>
+        <h3>Agent in Training</h3>
+        <p>Not licensed yet? If you're driven and ready to learn, talk to us about the path to getting licensed and starting your career.</p>
+        <ul><li>Willing to get your life insurance license</li><li>Eager to learn and take on a challenge</li><li>People person with a strong work ethic</li></ul>
+        <a class="card-cta" href="#apply" data-role="Agent in Training (not yet licensed)">Apply for this role <span>→</span></a>
+      </article>
+      <article class="role feat rv">
+        <div class="role-top"><span class="pill">Experienced</span><span class="pill ghost">Leadership</span></div>
+        <h3>Team Leader</h3>
+        <p>Experienced in life insurance and ready to lead? Recruit, train and grow your own team of agents with Forza.</p>
+        <ul><li>Proven life insurance sales experience</li><li>Experience coaching or leading others</li><li>Active life insurance license</li></ul>
+        <a class="card-cta" href="#apply" data-role="Team Leader">Apply for this role <span>→</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <div class="sec-head center"><p class="kicker rv">Your path</p><h2 class="rv">From application to your first policy.</h2></div>
+    <div class="steps four" id="steps">
+      <div class="track"><i id="track-fill"></i></div>
+      <div class="step rv"><span class="num">01</span><h3>Apply</h3><p>Fill out the short application below. It takes about two minutes.</p></div>
+      <div class="step rv"><span class="num">02</span><h3>Interview</h3><p>Meet with our team to see if Forza is the right fit for you.</p></div>
+      <div class="step rv"><span class="num">03</span><h3>Onboard &amp; train</h3><p>Get set up, get trained on our products and learn the process.</p></div>
+      <div class="step rv"><span class="num">04</span><h3>Start helping families</h3><p>Begin writing policies with support from the team.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="careers-faq">
+  <div class="wrap faq-grid">
+    <div><p class="kicker rv">Careers FAQ</p><h2 class="rv">Before you apply.</h2><p class="rv">Have another question? Mention it in your application and we'll cover it in your interview.</p><a class="btn btn-red rv" href="#apply">Apply now</a></div>
+    <div class="acc">
+      <details class="rv"><summary>Do I need a life insurance license to apply?</summary><p>No. Licensed agents can apply for our agent role, and if you're not licensed yet you can apply as an agent in training. We'll talk through the licensing path with you.</p></details>
+      <details class="rv"><summary>Can I work remotely?</summary><p>Many of our agents work remotely or in the field. We'll go over how our team works during your interview.</p></details>
+      <details class="rv"><summary>How are agents paid?</summary><p>Compensation details are shared during the interview process, so we can walk you through everything clearly.</p></details>
+      <details class="rv"><summary>What products will I sell?</summary><p>Forza Financial focuses on life insurance only: final expense, term life and indexed universal life (IUL).</p></details>
+      <details class="rv"><summary>Is this full-time or part-time?</summary><p>Both can work. Tell us what you're looking for in your application.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="apply">
+  <div class="mesh" aria-hidden="true"><i class="m1"></i><i class="m3"></i></div>
+  <div class="wrap quote-grid">
+    <div class="quote-copy">
+      <p class="kicker light rv">Apply</p>
+      <h2 class="rv">Ready to join Forza Financial?</h2>
+      <p class="rv">Tell us about yourself and someone from our team will reach out to set up an interview.</p>
+      <ul class="hero-points rv" style="flex-direction:column;gap:12px;margin-top:26px">
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg>Takes about two minutes</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg>Licensed or not, we want to hear from you</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg>Resume optional</li>
+      </ul>
+    </div>
+    <form class="qform rv" id="cform" name="careers" method="POST" data-netlify="true" netlify-honeypot="website" enctype="multipart/form-data" novalidate>
+      <input type="hidden" name="form-name" value="careers">
+      <p hidden><label>Leave empty <input name="website"></label></p>
+      <div class="cf-body">
+        <p class="cf-title">Agent application</p>
+        <label class="f"><span>Full name</span><input name="name" autocomplete="name" required></label>
+        <div class="row"><label class="f"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="f"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required></label></div>
+        <div class="row"><label class="f"><span>State</span><select name="state"><option value="">Select your state</option>{states}</select></label>
+        <label class="f"><span>Licensed?</span><select name="licensed"><option>Yes, I have an active life license</option><option>In progress</option><option>Not yet</option></select></label></div>
+        <div class="row"><label class="f"><span>Role</span><select name="role"><option>Licensed Life Insurance Agent</option><option>Agent in Training (not yet licensed)</option><option>Team Leader</option><option>Not sure</option></select></label>
+        <label class="f"><span>Insurance experience</span><select name="experience"><option>None yet</option><option>Less than 1 year</option><option>1–3 years</option><option>3+ years</option></select></label></div>
+        <div class="f"><span>Resume (optional)</span><label class="file"><input type="file" name="resume" accept=".pdf,.doc,.docx"><b>Choose file</b><em id="file-name">No file chosen</em></label></div>
+        <label class="f"><span>Why are you interested in Forza?</span><textarea name="message" rows="3" placeholder="Tell us a little about yourself"></textarea></label>
+        <label class="consent"><input type="checkbox" name="consent" value="yes"><span>I agree to be contacted by Forza Financial about this application.</span></label>
+        <p class="err" id="cerr" hidden></p>
+        <button class="btn btn-red btn-block" type="submit">Submit application</button>
+      </div>
+      <div class="qdone" id="cdone" hidden tabindex="-1">
+        <div class="check"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-15"/></svg></div>
+        <h3>Application received!</h3><p>Thanks for your interest in Forza Financial. Our team will reach out soon to set up an interview.</p>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+{footer}
+
+<a class="m-cta" href="#apply">Apply Now</a>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
+'''
+(SITE / "careers.html").write_text(body)
+print("wrote careers.html")
