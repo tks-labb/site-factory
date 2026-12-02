@@ -1,0 +1,3 @@
+# Agent Portal button -> external portal. Replace the placeholder page with the real URL, e.g.:
+# /agent-portal  https://PORTAL-URL-HERE  302!
+/agent-portal  /agent-portal.html  200

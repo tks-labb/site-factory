@@ -38,11 +38,9 @@
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
-  // ---- Hero spotlight follows the cursor; magnetic button; card tilt
+  // ---- Subtle hero parallax, magnetic button, card tilt (no cursor glow)
   if (fine && !reduce) {
-    var hero = document.querySelector('.hero'), spot = $('spot');
-    hero.addEventListener('mousemove', function (e) { var r = hero.getBoundingClientRect(); spot.style.left = (e.clientX - r.left) + 'px'; spot.style.top = (e.clientY - r.top) + 'px'; });
-    var art = document.querySelector('.hero-art');
+    var hero = document.querySelector('.hero'), art = document.querySelector('.hero-art');
     hero.addEventListener('mousemove', function (e) {
       var x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
       art.style.transform = 'translate(' + (x * -18) + 'px,' + (y * -14) + 'px)';
@@ -55,11 +53,26 @@
       c.addEventListener('mousemove', function (e) {
         var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
         c.style.transform = 'rotateY(' + ((x - 0.5) * 10) + 'deg) rotateX(' + ((0.5 - y) * 8) + 'deg) translateY(-6px)';
-        c.style.setProperty('--mx', (x * 100) + '%'); c.style.setProperty('--my', (y * 100) + '%');
       });
       c.addEventListener('mouseleave', function () { c.style.transform = ''; });
     });
   }
+
+  // ---- Light / dark theme (dark is the default)
+  var tb = $('theme-btn');
+  function setThemeLabel() { tb.setAttribute('aria-label', d.dataset.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'); }
+  setThemeLabel();
+  tb.addEventListener('click', function () {
+    d.dataset.theme = d.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('ff-theme', d.dataset.theme); } catch (e) {}
+    setThemeLabel();
+  });
+
+  // ---- Products dropdown (click/tap; hover also works on desktop)
+  qa('.dd-btn').forEach(function (b) {
+    b.addEventListener('click', function () { var o = b.parentNode.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
+  });
+  document.addEventListener('click', function (e) { qa('.dd.open').forEach(function (dd) { if (!dd.contains(e.target)) { dd.classList.remove('open'); dd.querySelector('.dd-btn').setAttribute('aria-expanded', 'false'); } }); });
 
   // ---- Quote form: multi-step, prefill from plan buttons
   var form = $('qform'), steps = qa('.qf', form), tabs = qa('.qf-steps span', form), cur = 0;
