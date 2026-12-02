@@ -2,18 +2,6 @@
   var d = document.documentElement, $ = function (id) { return document.getElementById(id); }, qa = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  // ---- Intro: logo breaks apart and comes back together, then the curtain lifts
-  function endIntro() {
-    if (!d.classList.contains('intro') || d.classList.contains('intro-out')) return;
-    d.classList.add('intro-out');
-    setTimeout(function () { d.classList.remove('intro', 'intro-out'); revealHero(); }, 600);
-  }
-  if (d.classList.contains('intro')) {
-    setTimeout(endIntro, 1650);
-    $('intro-skip').addEventListener('click', endIntro);
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') endIntro(); });
-  }
-
   // ---- Reveal on scroll, with stagger for siblings
   qa('.cards,.why-list,.acc,.steps,.hero-copy').forEach(function (g) { qa('.rv', g).forEach(function (el, i) { el.style.setProperty('--d', (i * 0.09) + 's'); }); });
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
@@ -21,7 +9,27 @@
   }, { rootMargin: '0px 0px -8% 0px' }) : null;
   qa('.rv').forEach(function (el) { if (!el.closest('.hero')) io ? io.observe(el) : el.classList.add('in'); });
   function revealHero() { qa('.hero .rv').forEach(function (el) { el.classList.add('in'); }); }
-  if (!d.classList.contains('intro')) requestAnimationFrame(revealHero);
+  requestAnimationFrame(revealHero);
+
+  // ---- Stats bar: count up from 0 when the page opens
+  var counters = qa('[data-count]');
+  function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
+  if (counters.length) {
+    if (reduce) counters.forEach(function (el) { el.textContent = fmt(+el.dataset.count) + (el.dataset.suffix || ''); });
+    else {
+      var run = function () { setTimeout(function () {
+      var t0 = performance.now(), dur = 2200;
+      (function tick(t) {
+        var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4);
+        counters.forEach(function (el) { el.textContent = fmt(+el.dataset.count * e) + (el.dataset.suffix || ''); });
+        if (p < 1) requestAnimationFrame(tick);
+      })(t0);
+      }, 350); };
+      var bar = document.querySelector('.stats');
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); run(); } }, { threshold: 0.5 }).observe(bar);
+      else run();
+    }
+  }
 
   // ---- Header: solid after scroll; mobile menu; sticky mobile CTA
   var top = $('top'), mcta = document.querySelector('.m-cta'), quote = $('quote') || $('apply');
