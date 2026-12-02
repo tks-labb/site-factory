@@ -332,8 +332,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .perk:hover .perk-ic{transform:rotate(-8deg) scale(1.08)}
 .perk-ic svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .perk h3{font-size:21px}.perk p{color:var(--mute);margin:0;font-size:16px}
-.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.role{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:32px;box-shadow:var(--sh);transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.role{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:28px 26px;box-shadow:var(--sh);transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
 .role:hover{transform:translateY(-6px);box-shadow:var(--sh2);border-color:rgba(210,74,80,.35)}
 .role.feat{background:var(--feat-bg);color:#fff;border-color:rgba(210,74,80,.35)}
 .role.feat p,.role.feat li{color:rgba(255,255,255,.78)}
@@ -341,7 +341,13 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .pill{font:700 11.5px var(--fd);text-transform:uppercase;letter-spacing:.1em;padding:7px 12px;border-radius:999px;background:var(--c600);color:#fff}
 .pill.ghost{background:transparent;border:1px solid var(--line);color:var(--mute)}
 .role.feat .pill.ghost{border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.75)}
-.role h3{font-size:25px}.role>p{color:var(--mute)}
+.role h3{font-size:23px}
+.earn-pill{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;padding:14px 16px;margin:0 0 14px;border-radius:14px;background:var(--tint);border:1px solid rgba(210,74,80,.25)}
+.earn-pill small{flex-basis:100%;font:700 11px var(--fd);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text)}
+.earn-pill b{font:700 30px/1.05 "Oswald",var(--fd);color:var(--text)}
+.earn-pill span{color:var(--mute);font-size:14px}
+.role.feat .earn-pill{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
+.role.feat .earn-pill small{color:#f3a5a8}.role.feat .earn-pill b{color:#fff}.role.feat .earn-pill span{color:rgba(255,255,255,.65)}.role>p{color:var(--mute)}
 .role ul{list-style:none;padding:0;margin:4px 0 26px;flex:1}
 .role li{position:relative;padding:8px 0 8px 28px;border-top:1px solid var(--line);font-size:15.5px}
 .role.feat li{border-color:rgba(255,255,255,.1)}
@@ -403,9 +409,12 @@ footer .ph{display:inline-block!important;margin:4px 0}
   .nbtn{padding:14px 18px;letter-spacing:.1em}
   .nbtn-red+.nbtn-light{margin-left:-10px}
 }
+@media (max-width:1240px){
+  .roles{grid-template-columns:1fr 1fr;max-width:860px;margin-inline:auto}
+}
 @media (max-width:1020px){
   .perks{grid-template-columns:1fr 1fr}
-  .roles{grid-template-columns:1fr;max-width:600px;margin-inline:auto}
+  .roles{grid-template-columns:1fr 1fr}
   .cards{grid-template-columns:1fr;max-width:560px;margin-inline:auto}
   .hero-grid,.fit-grid,.calc-grid,.why-grid,.faq-grid,.quote-grid{grid-template-columns:1fr;gap:48px}
   .faq-grid>div:first-child{position:static}
@@ -447,7 +456,7 @@ footer .ph{display:inline-block!important;margin:4px 0}
   .lede{font-size:18px}
   .ctas .btn{flex:1 1 100%}
   .chip{padding:9px 12px}.chip b{font-size:13px}.chip small{display:none}
-  .why-list,.row,.perks{grid-template-columns:1fr}
+  .why-list,.row,.perks,.roles{grid-template-columns:1fr}
   .phero{padding:130px 0 90px}
   .q-opts{grid-template-columns:1fr}
   .quiz,.qform,.calc-card,.calc-out{padding:24px}
