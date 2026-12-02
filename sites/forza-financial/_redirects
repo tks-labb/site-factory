@@ -1,2 +1,5 @@
 # Agent Portal button -> Forza Financial agent portal
 /agent-portal  https://portal.forzafinancialnetwork.com/  302!
+# Old careers page name -> Agents
+/careers.html  /agents  301
+/careers       /agents  301

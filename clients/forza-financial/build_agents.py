@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Builds sites/forza-financial/careers.html, reusing the header and footer from index.html
-so both pages stay in sync.  Run:  python3 clients/forza-financial/build_careers.py"""
+"""Builds sites/forza-financial/agents.html, reusing the header and footer from index.html
+so both pages stay in sync.  Run:  python3 clients/forza-financial/build_agents.py"""
 import re
 from pathlib import Path
 
@@ -17,7 +17,7 @@ def relink(html):
     return re.sub(r'href="#([\w-]+)"', r'href="index.html#\1"', html)
 
 header = relink(cut('<header class="top"', '</header>'))
-header = header.replace('<a href="careers.html">Careers</a>', '<a href="careers.html" aria-current="page">Careers</a>')
+header = header.replace('<a href="agents.html">Agents</a>', '<a href="agents.html" aria-current="page">Agents</a>')
 footer = relink(cut('<footer>', '</footer>'))
 
 STATES = ["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","District of Columbia","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming"]
@@ -39,7 +39,7 @@ body = f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Careers | Forza Financial</title>
+<title>Agents | Forza Financial</title>
 <meta name="description" content="Build a career protecting families with Forza Financial. We're looking for licensed life insurance agents and motivated people ready to get licensed.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b0b0c">
@@ -49,7 +49,7 @@ body = f'''<!doctype html>
 <link rel="stylesheet" href="assets/site.css">
 <script>(function(){{var d=document.documentElement,t='dark';d.classList.add('js');try{{t=localStorage.getItem('ff-theme')||'dark'}}catch(e){{}}d.dataset.theme=t}})();</script>
 </head>
-<body class="careers-page">
+<body class="agents-page">
 
 {header}
 
@@ -58,12 +58,12 @@ body = f'''<!doctype html>
   <div class="mesh" aria-hidden="true"><i class="m1"></i><i class="m2"></i></div>
   <div class="hero-grain" aria-hidden="true"></div>
   <div class="wrap phero-in">
-    <p class="eyebrow rv"><span class="dot"></span>Careers at Forza Financial</p>
+    <p class="eyebrow rv"><span class="dot"></span>Agents at Forza Financial</p>
     <h1 class="rv">Build a career that <span class="metal">protects families.</span></h1>
     <p class="lede rv">We're looking for driven people who want to help families get the life insurance they need, and build a business they're proud of along the way.</p>
     <div class="ctas rv">
       <a class="btn btn-red btn-lg mag" href="#apply">Apply now <span class="arr">→</span></a>
-      <a class="btn btn-ghost btn-lg" href="#roles">See open roles</a>
+      <a class="btn btn-ghost btn-lg" href="#earnings">Calculate your earnings</a>
     </div>
   </div>
 </section>
@@ -109,6 +109,37 @@ body = f'''<!doctype html>
   </div>
 </section>
 
+<section class="calc earn" id="earnings">
+  <div class="wrap calc-grid">
+    <div>
+      <p class="kicker rv">Commission calculator</p>
+      <h2 class="rv">See what a deal pays you.</h2>
+      <p class="rv">Forza pays a <b>75% advance</b> on the first year's commission, which is 9 months paid upfront. The remaining 3 months are paid as earned in months 10, 11 and 12.</p>
+      <div class="calc-card rv">
+        <label class="rng"><span>Monthly premium <b id="e-prem-v"></b></span><input type="range" id="e-prem" min="20" max="500" step="5" value="100"></label>
+        <label class="rng"><span>Your commission level <b id="e-comm-v"></b></span><input type="range" id="e-comm" min="50" max="150" step="5" value="100"></label>
+        <label class="rng"><span>Deals per week <b id="e-deals-v"></b></span><input type="range" id="e-deals" min="1" max="20" step="1" value="3"></label>
+      </div>
+    </div>
+    <div class="earn-out rv">
+      <small>Your advance on this deal</small>
+      <strong id="e-adv">$0</strong>
+      <p class="formula" id="e-formula"></p>
+      <div class="pay-line" aria-hidden="true"><div class="pl-adv"><span>Advance · months 1–9</span></div><div class="pl-m">10</div><div class="pl-m">11</div><div class="pl-m">12</div></div>
+      <ul class="earn-rows">
+        <li><span>Advance (paid upfront)</span><b id="e-r-adv"></b></li>
+        <li><span>Month 10</span><b id="e-r-m10"></b></li>
+        <li><span>Month 11</span><b id="e-r-m11"></b></li>
+        <li><span>Month 12</span><b id="e-r-m12"></b></li>
+        <li class="tot"><span>Total first-year commission</span><b id="e-r-tot"></b></li>
+      </ul>
+      <div class="earn-proj"><span>At <b id="e-p-deals"></b> deals a week, about <b id="e-p-month"></b> in advances per month</span></div>
+      <a class="btn btn-red btn-block" href="#apply">Get contracted</a>
+      <p class="tiny">For illustration only. Actual commissions depend on your contract level, the carrier and the product. Advances are subject to chargeback if a policy lapses or is cancelled.</p>
+    </div>
+  </div>
+</section>
+
 <section class="how">
   <div class="wrap">
     <div class="sec-head center"><p class="kicker rv">Your path</p><h2 class="rv">From application to your first policy.</h2></div>
@@ -122,9 +153,9 @@ body = f'''<!doctype html>
   </div>
 </section>
 
-<section class="faq" id="careers-faq">
+<section class="faq" id="agent-faq">
   <div class="wrap faq-grid">
-    <div><p class="kicker rv">Careers FAQ</p><h2 class="rv">Before you apply.</h2><p class="rv">Have another question? Mention it in your application and we'll cover it in your interview.</p><a class="btn btn-red rv" href="#apply">Apply now</a></div>
+    <div><p class="kicker rv">Agent FAQ</p><h2 class="rv">Before you apply.</h2><p class="rv">Have another question? Mention it in your application and we'll cover it in your interview.</p><a class="btn btn-red rv" href="#apply">Apply now</a></div>
     <div class="acc">
       <details class="rv"><summary>Do I need a life insurance license to apply?</summary><p>No. Licensed agents can apply for our agent role, and if you're not licensed yet you can apply as an agent in training. We'll talk through the licensing path with you.</p></details>
       <details class="rv"><summary>Can I work remotely?</summary><p>Many of our agents work remotely or in the field. We'll go over how our team works during your interview.</p></details>
@@ -148,8 +179,8 @@ body = f'''<!doctype html>
         <li><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg>Resume optional</li>
       </ul>
     </div>
-    <form class="qform rv" id="cform" name="careers" method="POST" data-netlify="true" netlify-honeypot="website" enctype="multipart/form-data" novalidate>
-      <input type="hidden" name="form-name" value="careers">
+    <form class="qform rv" id="cform" name="agent-application" method="POST" data-netlify="true" netlify-honeypot="website" enctype="multipart/form-data" novalidate>
+      <input type="hidden" name="form-name" value="agent-application">
       <p hidden><label>Leave empty <input name="website"></label></p>
       <div class="cf-body">
         <p class="cf-title">Agent application</p>
@@ -183,5 +214,5 @@ body = f'''<!doctype html>
 </body>
 </html>
 '''
-(SITE / "careers.html").write_text(body)
-print("wrote careers.html")
+(SITE / "agents.html").write_text(body)
+print("wrote agents.html")

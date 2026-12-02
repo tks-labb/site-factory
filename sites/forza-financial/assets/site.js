@@ -158,6 +158,27 @@
   if (!stepsEl) {} else if (io) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { stepsEl.classList.add('go'); $('track-fill').style.width = '100%'; o.disconnect(); } }, { threshold: 0.4 }).observe(stepsEl);
   else { stepsEl.classList.add('go'); }
 
+  // ---- Agent commission calculator
+  // advance = monthly premium x 12 x 75% x commission level (= 9 months upfront); months 10-12 pay 1 month each
+  if ($('e-prem')) {
+    var ep = $('e-prem'), ec = $('e-comm'), ed = $('e-deals'), shownAdv = 0, rafE;
+    var usd = function (v, c) { return '$' + v.toLocaleString('en-US', { minimumFractionDigits: c ? 2 : 0, maximumFractionDigits: c ? 2 : 0 }); };
+    var paint = function (el) { el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%'); };
+    var earn = function () {
+      [ep, ec, ed].forEach(paint);
+      var prem = +ep.value, comm = +ec.value / 100, deals = +ed.value;
+      var annual = prem * 12 * comm, adv = annual * 0.75, month = prem * comm;
+      $('e-prem-v').textContent = usd(prem); $('e-comm-v').textContent = ec.value + '%'; $('e-deals-v').textContent = deals;
+      $('e-formula').textContent = usd(prem) + ' × 12 × 75% × ' + ec.value + '% commission';
+      $('e-r-adv').textContent = usd(adv, true); $('e-r-m10').textContent = $('e-r-m11').textContent = $('e-r-m12').textContent = usd(month, true);
+      $('e-r-tot').textContent = usd(annual, true);
+      $('e-p-deals').textContent = deals; $('e-p-month').textContent = usd(Math.round(adv * deals * 52 / 12));
+      var from = shownAdv, t0 = performance.now(); cancelAnimationFrame(rafE);
+      (function step(t) { var p = Math.min(1, (t - t0) / 400); p = 1 - Math.pow(1 - p, 3); shownAdv = from + (adv - from) * p; $('e-adv').textContent = usd(shownAdv, true); if (p < 1) rafE = requestAnimationFrame(step); })(t0);
+    };
+    [ep, ec, ed].forEach(function (el) { el.addEventListener('input', earn); }); earn();
+  }
+
   // ---- Careers application (multipart so a resume can be attached)
   var cf = $('cform');
   if (cf) {
