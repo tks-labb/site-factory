@@ -6,10 +6,10 @@
   function endIntro() {
     if (!d.classList.contains('intro') || d.classList.contains('intro-out')) return;
     d.classList.add('intro-out');
-    setTimeout(function () { d.classList.remove('intro', 'intro-out'); revealHero(); }, 850);
+    setTimeout(function () { d.classList.remove('intro', 'intro-out'); revealHero(); }, 600);
   }
   if (d.classList.contains('intro')) {
-    setTimeout(endIntro, 2900);
+    setTimeout(endIntro, 1650);
     $('intro-skip').addEventListener('click', endIntro);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') endIntro(); });
   }

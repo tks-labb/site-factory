@@ -1,3 +1,2 @@
-# Agent Portal button -> external portal. Replace the placeholder page with the real URL, e.g.:
-# /agent-portal  https://PORTAL-URL-HERE  302!
-/agent-portal  /agent-portal.html  200
+# Agent Portal button -> Forza Financial agent portal
+/agent-portal  https://portal.forzafinancialnetwork.com/  302!
