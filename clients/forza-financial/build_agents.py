@@ -86,26 +86,26 @@ body = f'''<!doctype html>
     <div class="roles">
       <article class="role rv">
         <div class="role-top"><span class="pill">Now hiring</span><span class="pill ghost">Remote / Field</span></div>
-        <h3>Licensed Life Insurance Agent</h3>
-        <p>Already licensed? Help families find the right final expense, term life and IUL coverage, with Forza's support behind you.</p>
-        <ul><li>Active life insurance license</li><li>Strong communication and follow-through</li><li>Self-motivated and coachable</li></ul>
-        <div class="earn-pill"><small>Potential earnings</small><b>$5K–$9K</b><span>/ month</span></div>
-        <a class="card-cta" href="#apply" data-role="Licensed Life Insurance Agent">Apply for this role <span>→</span></a>
-      </article>
-      <article class="role rv">
-        <div class="role-top"><span class="pill">Now hiring</span><span class="pill ghost">Remote / Field</span></div>
         <h3>Agent in Training</h3>
         <p>Not licensed yet? If you're driven and ready to learn, talk to us about the path to getting licensed and starting your career.</p>
         <ul><li>Willing to get your life insurance license</li><li>Eager to learn and take on a challenge</li><li>People person with a strong work ethic</li></ul>
-        <div class="earn-pill"><small>Potential earnings</small><b>$3K–$5K</b><span>/ month</span></div>
+        <div class="earn-pill"><small>Potential earnings</small><b>$4.2K–$7K</b><span>/ month</span></div>
         <a class="card-cta" href="#apply" data-role="Agent in Training (not yet licensed)">Apply for this role <span>→</span></a>
+      </article>
+      <article class="role rv">
+        <div class="role-top"><span class="pill">Now hiring</span><span class="pill ghost">Remote / Field</span></div>
+        <h3>Licensed Life Insurance Agent</h3>
+        <p>Already licensed? Help families find the right final expense, term life and IUL coverage, with Forza's support behind you.</p>
+        <ul><li>Active life insurance license</li><li>Strong communication and follow-through</li><li>Self-motivated and coachable</li></ul>
+        <div class="earn-pill"><small>Potential earnings</small><b>$7K–$12.6K</b><span>/ month</span></div>
+        <a class="card-cta" href="#apply" data-role="Licensed Life Insurance Agent">Apply for this role <span>→</span></a>
       </article>
       <article class="role rv">
         <div class="role-top"><span class="pill">Experienced</span><span class="pill ghost">Leadership</span></div>
         <h3>Team Leader</h3>
         <p>Experienced in life insurance and ready to lead? Recruit, train and grow your own team of agents with Forza.</p>
         <ul><li>Proven life insurance sales experience</li><li>Experience coaching or leading others</li><li>Active life insurance license</li></ul>
-        <div class="earn-pill"><small>Potential earnings</small><b>$10K–$30K</b><span>/ month</span></div>
+        <div class="earn-pill"><small>Potential earnings</small><b>$14K–$42K</b><span>/ month</span></div>
         <a class="card-cta" href="#apply" data-role="Team Leader">Apply for this role <span>→</span></a>
       </article>
       <article class="role feat rv">
@@ -113,7 +113,7 @@ body = f'''<!doctype html>
         <h3>Agency Owner</h3>
         <p>Ready to build something of your own? Grow and run your own agency with the Forza Financial name, products and support behind you.</p>
         <ul><li>Proven production and leadership record</li><li>Experience building and managing a team</li><li>Active life insurance license</li></ul>
-        <div class="earn-pill"><small>Potential earnings</small><b>$30K+</b><span>/ month</span></div>
+        <div class="earn-pill"><small>Potential earnings</small><b>$42K+</b><span>/ month</span></div>
         <a class="card-cta" href="#apply" data-role="Agency Owner">Apply for this role <span>→</span></a>
       </article>
     </div>
@@ -139,13 +139,13 @@ body = f'''<!doctype html>
       <p class="formula" id="e-formula"></p>
       <div class="pay-line" aria-hidden="true"><div class="pl-adv"><span>Upfront · months 1–9</span></div><div class="pl-m">10</div><div class="pl-m">11</div><div class="pl-m">12</div></div>
       <ul class="earn-rows">
-        <li><span>Upfront (paid right away)</span><b id="e-r-adv"></b></li>
-        <li><span>Month 10</span><b id="e-r-m10"></b></li>
-        <li><span>Month 11</span><b id="e-r-m11"></b></li>
-        <li><span>Month 12</span><b id="e-r-m12"></b></li>
+        <li class="up"><span>Upfront (paid right away)</span><b id="e-r-adv"></b></li>
+        <li class="sm"><span>Month 10</span><b id="e-r-m10"></b></li>
+        <li class="sm"><span>Month 11</span><b id="e-r-m11"></b></li>
+        <li class="sm"><span>Month 12</span><b id="e-r-m12"></b></li>
         <li class="tot"><span>Total you take home (first year)</span><b id="e-r-tot"></b></li>
       </ul>
-      <div class="earn-proj"><span>At <b id="e-p-deals"></b> deals a week, about <b id="e-p-month"></b> take-home per month</span></div>
+      <div class="earn-proj"><span class="ep-lbl">At <b id="e-p-deals"></b> deals a week, you take home about</span><strong id="e-p-month">$0</strong><span class="ep-per">per month</span></div>
       <a class="btn btn-red btn-block" href="#apply">Get contracted</a>
       <p class="tiny">For illustration only. Actual commissions depend on your contract level, the carrier and the product. Upfront pay is subject to chargeback if a policy lapses or is cancelled.</p>
     </div>
@@ -201,7 +201,7 @@ body = f'''<!doctype html>
         <label class="f"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required></label></div>
         <div class="row"><label class="f"><span>State</span><select name="state"><option value="">Select your state</option>{states}</select></label>
         <label class="f"><span>Licensed?</span><select name="licensed"><option>Yes, I have an active life license</option><option>In progress</option><option>Not yet</option></select></label></div>
-        <div class="row"><label class="f"><span>Role</span><select name="role"><option>Licensed Life Insurance Agent</option><option>Agent in Training (not yet licensed)</option><option>Team Leader</option><option>Agency Owner</option><option>Not sure</option></select></label>
+        <div class="row"><label class="f"><span>Role</span><select name="role"><option>Agent in Training (not yet licensed)</option><option>Licensed Life Insurance Agent</option><option>Team Leader</option><option>Agency Owner</option><option>Not sure</option></select></label>
         <label class="f"><span>Insurance experience</span><select name="experience"><option>None yet</option><option>Less than 1 year</option><option>1–3 years</option><option>3+ years</option></select></label></div>
         <div class="f"><span>Resume (optional)</span><label class="file"><input type="file" name="resume" accept=".pdf,.doc,.docx"><b>Choose file</b><em id="file-name">No file chosen</em></label></div>
         <label class="f"><span>Why are you interested in Forza?</span><textarea name="message" rows="3" placeholder="Tell us a little about yourself"></textarea></label>
