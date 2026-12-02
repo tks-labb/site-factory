@@ -179,7 +179,7 @@
     [ep, ec, ed].forEach(function (el) { el.addEventListener('input', earn); }); earn();
   }
 
-  // ---- Careers application (multipart so a resume can be attached)
+  // ---- Get contracted form
   var cf = $('cform');
   if (cf) {
     cf.phone.addEventListener('input', function () {
@@ -190,17 +190,14 @@
     cf.addEventListener('submit', function (e) {
       e.preventDefault();
       var err = $('cerr'), okN = cf.name.value.trim().length > 1, okE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cf.email.value.trim()), okP = cf.phone.value.replace(/\D/g, '').length === 10;
-      var file = cf.resume.files[0], okF = !file || file.size < 8 * 1024 * 1024;
-      cf.name.classList.toggle('bad', !okN); cf.email.classList.toggle('bad', !okE); cf.phone.classList.toggle('bad', !okP);
-      if (!(okN && okE && okP && okF)) { err.textContent = !okF ? 'Please attach a resume under 8 MB.' : 'Please add your name, a valid email and a 10-digit phone number.'; err.hidden = false; return; }
+      cf.name.classList.toggle('bad', !okN); cf.email.classList.toggle('bad', !okE); cf.phone.classList.toggle('bad', !okP); var okO = !!cf.office.value; cf.office.classList.toggle('bad', !okO);
+      if (!(okN && okE && okP && okO)) { err.textContent = !(okN && okE && okP) ? 'Please add your name, a valid email and a 10-digit phone number.' : 'Please choose the office closest to you.'; err.hidden = false; return; }
       err.hidden = true;
       var b = cf.querySelector('[type=submit]'); b.disabled = true; b.textContent = 'Sending…';
-      fetch('/', { method: 'POST', body: new FormData(cf) })
+      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(cf)).toString() })
         .then(function (r) { if (!r.ok) throw 0; qa('.cf-body', cf).forEach(function (el) { el.hidden = true; }); var dn = $('cdone'); dn.hidden = false; dn.focus(); })
-        .catch(function () { b.disabled = false; b.textContent = 'Submit application'; err.textContent = "That didn't go through. Please try again."; err.hidden = false; });
+        .catch(function () { b.disabled = false; b.textContent = 'Get Contracted'; err.textContent = "That didn't go through. Please try again."; err.hidden = false; });
     });
-    var fileIn = cf.resume, fileLbl = $('file-name');
-    fileIn.addEventListener('change', function () { fileLbl.textContent = fileIn.files[0] ? fileIn.files[0].name : 'No file chosen'; });
   }
 
   // ---- FAQ: one open at a time
