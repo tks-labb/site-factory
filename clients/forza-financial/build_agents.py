@@ -40,6 +40,8 @@ body = f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Agents | Forza Financial</title>
+<meta property="og:title" content="Get Contracted with Forza Financial">
+<meta property="og:site_name" content="Forza Financial">
 <meta name="description" content="Build a career protecting families with Forza Financial. We're looking for licensed life insurance agents and motivated people ready to get licensed.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b0b0c">
@@ -47,7 +49,7 @@ body = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Oswald:wght@700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
 <link rel="stylesheet" href="assets/site.css">
-<script>(function(){{var d=document.documentElement,t='dark';d.classList.add('js');try{{t=localStorage.getItem('ff-theme')||'dark'}}catch(e){{}}d.dataset.theme=t}})();</script>
+<script>document.documentElement.classList.add('js');document.documentElement.dataset.theme='dark';</script>
 </head>
 <body class="agents-page">
 

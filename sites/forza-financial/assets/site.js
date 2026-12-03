@@ -66,15 +66,6 @@
     });
   }
 
-  // ---- Light / dark theme (dark is the default)
-  var tb = $('theme-btn');
-  function setThemeLabel() { tb.setAttribute('aria-label', d.dataset.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'); }
-  setThemeLabel();
-  tb.addEventListener('click', function () {
-    d.dataset.theme = d.dataset.theme === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem('ff-theme', d.dataset.theme); } catch (e) {}
-    setThemeLabel();
-  });
 
   // ---- Products dropdown (click/tap; hover also works on desktop)
   qa('.dd-btn').forEach(function (b) {
