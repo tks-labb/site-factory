@@ -492,3 +492,8 @@ footer .ph{display:inline-block!important;margin:4px 0}
 /* Dark only: nav and menu button take the spot the theme toggle used */
 .nav{margin-left:auto}
 @media(max-width:1100px){.menu-btn{margin-left:auto}}
+/* Long email fits on small phones */
+.contact-lines,.contact-lines .cl{max-width:100%;min-width:0}
+.contact-lines .cl span{min-width:0}
+.contact-lines .cl b{overflow-wrap:break-word}
+@media(max-width:520px){.contact-lines .cl b{font-size:16px}}
