@@ -497,3 +497,18 @@ footer .ph{display:inline-block!important;margin:4px 0}
 .contact-lines .cl span{min-width:0}
 .contact-lines .cl b{overflow-wrap:break-word}
 @media(max-width:520px){.contact-lines .cl b{font-size:16px}}
+/* Compensation page */
+.perks.three{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.perks.three{grid-template-columns:1fr}}
+.comp-stats{display:flex;justify-content:center;gap:clamp(24px,6vw,72px);margin-top:48px;flex-wrap:wrap}
+.comp-stats div{display:flex;flex-direction:column;align-items:center;gap:6px}
+.comp-stats b{font:700 clamp(40px,5vw,60px)/1 "Oswald",var(--fd);background:linear-gradient(180deg,#fff,#f2a5a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.comp-stats span{font:600 12px/1 var(--fd);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.comp-cta{padding:40px 0 100px}
+.comp-cta-in{text-align:center;padding:clamp(40px,6vw,72px) 24px;border-radius:28px;background:linear-gradient(135deg,var(--c800),var(--c500));color:#fff;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.comp-cta-in h2{color:#fff;margin:0 0 12px}
+.comp-cta-in p{color:rgba(255,255,255,.85);margin:0 auto 28px;max-width:520px}
+.comp-cta-in .btn-red{background:#fff;color:var(--c700)}
+.comp-cta .fine-note{text-align:center;margin-top:24px}
+.nav>a,.nav .dd>button{white-space:nowrap}
+@media(min-width:1101px) and (max-width:1240px){.nav{gap:16px}.nbtn{padding-inline:16px}.brand .wm-img{height:30px}}

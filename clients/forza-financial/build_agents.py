@@ -237,3 +237,82 @@ body = f'''<!doctype html>
 '''
 (SITE / "agents.html").write_text(body)
 print("wrote agents.html")
+
+# ---------------------------------------------------------------- compensation.html
+# Same head/header/footer; reuses the commission calculator from the agents page.
+comp_header = relink(cut('<header class="top"', '</header>')).replace(
+    '<a href="compensation.html">Compensation</a>', '<a href="compensation.html" aria-current="page">Compensation</a>')
+calc = re.search(r'<section class="calc earn" id="earnings">.*?</section>', body, re.S).group(0).replace('href="#apply"', 'href="agents.html#apply"')
+head = body[:body.index('</head>')].replace('<title>Agents | Forza Financial</title>', '<title>Compensation | Forza Financial</title>').replace(
+    'content="Get Contracted with Forza Financial"', 'content="Commissions up to 150% across all 50 carriers"').replace(
+    re.search(r'<meta name="description" content="[^"]*">', body).group(0),
+    '<meta name="description" content="Forza Financial agents earn commissions up to 150% across all 50 of our carriers, with 75% of first-year commission paid upfront.">')
+
+HIGHLIGHTS = [
+    (ic('<path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/>'), "Up to 150% commission", "Contract levels that reach up to 150%, so more of every deal ends up in your pocket."),
+    (ic('<path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/>'), "All 50 carriers", "That top level applies across all 50 carriers we work with, so you can put every client with the right company."),
+    (ic('<rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 10v5M18 10v5"/>'), "Paid upfront", "75% of the first year's commission is advanced right away, with the rest paid in months 10, 11 and 12."),
+]
+highlights = "".join(f'<div class="perk rv"><div class="perk-ic">{i}</div><h3>{t}</h3><p>{d}</p></div>' for i, t, d in HIGHLIGHTS)
+
+comp = f'''{head}</head>
+<body class="agents-page comp-page">
+
+{comp_header}
+
+<main>
+<section class="hero phero">
+  <div class="mesh" aria-hidden="true"><i class="m1"></i><i class="m2"></i></div>
+  <div class="hero-grain" aria-hidden="true"></div>
+  <div class="wrap phero-in">
+    <p class="eyebrow rv"><span class="dot"></span>Compensation at Forza Financial</p>
+    <h1 class="rv">Commissions up to <span class="metal">150%</span> across all 50 carriers.</h1>
+    <p class="lede rv">Top contract levels, money upfront and a full lineup of final expense, term life and IUL carriers behind you.</p>
+    <div class="ctas rv">
+      <a class="btn btn-red btn-lg mag" href="agents.html#apply">Get Contracted <span class="arr">→</span></a>
+      <a class="btn btn-ghost btn-lg" href="#earnings">Calculate your pay</a>
+    </div>
+    <div class="comp-stats rv">
+      <div><b>150%</b><span>Commission, up to</span></div>
+      <div><b>50</b><span>Carriers</span></div>
+      <div><b>75%</b><span>Advanced upfront</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="mq-track">
+  <span>Up to 150% commission</span><i>✦</i><span>All 50 carriers</span><i>✦</i><span>75% advanced upfront</span><i>✦</i><span>Final Expense · Term · IUL</span><i>✦</i>
+  <span>Up to 150% commission</span><i>✦</i><span>All 50 carriers</span><i>✦</i><span>75% advanced upfront</span><i>✦</i><span>Final Expense · Term · IUL</span><i>✦</i>
+</div></div>
+
+<section class="coverage">
+  <div class="wrap">
+    <div class="sec-head center"><p class="kicker rv">How you get paid</p><h2 class="rv">Get paid what you're worth.</h2><p class="rv">One simple promise: commissions up to 150%, on every carrier we offer.</p></div>
+    <div class="perks three">{highlights}</div>
+  </div>
+</section>
+
+{calc}
+
+<section class="comp-cta">
+  <div class="wrap">
+    <div class="comp-cta-in rv">
+      <h2>Ready for up to 150%?</h2>
+      <p>Get contracted with Forza Financial and start writing with all 50 carriers.</p>
+      <a class="btn btn-red btn-lg mag" href="agents.html#apply">Get Contracted <span class="arr">→</span></a>
+    </div>
+    <p class="fine-note rv">Commission levels vary by carrier, product, state and contract level. "Up to 150%" is the highest contract level available and is not guaranteed for every agent. Advances are subject to chargeback if a policy lapses or is cancelled.</p>
+  </div>
+</section>
+</main>
+
+{footer}
+
+<a class="m-cta" href="agents.html#apply">Get Contracted</a>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
+'''
+(SITE / "compensation.html").write_text(comp)
+print("wrote compensation.html")

@@ -32,7 +32,7 @@
   }
 
   // ---- Header: solid after scroll; mobile menu; sticky mobile CTA
-  var top = $('top'), mcta = document.querySelector('.m-cta'), quote = $('quote') || $('apply');
+  var top = $('top'), mcta = document.querySelector('.m-cta'), quote = $('quote') || $('apply') || document.querySelector('.comp-cta');
   function onScroll() {
     var y = window.scrollY;
     top.classList.toggle('solid', y > 40);
