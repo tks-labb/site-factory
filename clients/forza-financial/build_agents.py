@@ -65,7 +65,7 @@ body = f'''<!doctype html>
     <p class="lede rv">We're looking for driven people who want to help families get the life insurance they need, and build a business they're proud of along the way.</p>
     <div class="ctas rv">
       <a class="btn btn-red btn-lg mag" href="#apply">Get Contracted <span class="arr">→</span></a>
-      <a class="btn btn-ghost btn-lg" href="#earnings">Calculate your earnings</a>
+      <a class="btn btn-ghost btn-lg" href="compensation.html">See compensation</a>
     </div>
   </div>
 </section>
@@ -120,37 +120,6 @@ body = f'''<!doctype html>
       </article>
     </div>
     <p class="fine-note rv">Potential earnings are examples of what agents at each level can earn and are not a guarantee. Income depends on individual effort, production, contract level and other factors.</p>
-  </div>
-</section>
-
-<section class="calc earn" id="earnings">
-  <div class="wrap calc-grid">
-    <div>
-      <p class="kicker rv">Commission calculator</p>
-      <h2 class="rv">See what a deal pays you.</h2>
-      <p class="rv">Plug in a deal and see exactly what you take home. You get <b>75% of the first year's commission upfront</b>, which is 9 months paid right away, then the remaining 3 months are paid in months 10, 11 and 12.</p>
-      <div class="calc-card rv">
-        <label class="rng"><span>Monthly premium <b id="e-prem-v"></b></span><input type="range" id="e-prem" min="20" max="500" step="5" value="100"></label>
-        <label class="rng"><span>Your commission level <b id="e-comm-v"></b></span><input type="range" id="e-comm" min="50" max="150" step="5" value="100"></label>
-        <label class="rng"><span>Deals per week <b id="e-deals-v"></b></span><input type="range" id="e-deals" min="1" max="20" step="1" value="3"></label>
-      </div>
-    </div>
-    <div class="earn-out rv">
-      <small>You take home</small>
-      <strong id="e-adv">$0</strong>
-      <p class="formula" id="e-formula"></p>
-      <div class="pay-line" aria-hidden="true"><div class="pl-adv"><span>Upfront · months 1–9</span></div><div class="pl-m">10</div><div class="pl-m">11</div><div class="pl-m">12</div></div>
-      <ul class="earn-rows">
-        <li class="up"><span>Upfront (paid right away)</span><b id="e-r-adv"></b></li>
-        <li class="sm"><span>Month 10</span><b id="e-r-m10"></b></li>
-        <li class="sm"><span>Month 11</span><b id="e-r-m11"></b></li>
-        <li class="sm"><span>Month 12</span><b id="e-r-m12"></b></li>
-        <li class="tot"><span>Total you take home (first year)</span><b id="e-r-tot"></b></li>
-      </ul>
-      <div class="earn-proj"><span class="ep-lbl">At <b id="e-p-deals"></b> deals a week, you take home about</span><strong id="e-p-month">$0</strong><span class="ep-per">per month</span></div>
-      <a class="btn btn-red btn-block" href="#apply">Get Contracted</a>
-      <p class="tiny">For illustration only. Actual commissions depend on your contract level, the carrier and the product. Upfront pay is subject to chargeback if a policy lapses or is cancelled.</p>
-    </div>
   </div>
 </section>
 
@@ -239,10 +208,9 @@ body = f'''<!doctype html>
 print("wrote agents.html")
 
 # ---------------------------------------------------------------- compensation.html
-# Same head/header/footer; reuses the commission calculator from the agents page.
+# Same head/header/footer as the agents page.
 comp_header = relink(cut('<header class="top"', '</header>')).replace(
     '<a href="compensation.html">Compensation</a>', '<a href="compensation.html" aria-current="page">Compensation</a>')
-calc = re.search(r'<section class="calc earn" id="earnings">.*?</section>', body, re.S).group(0).replace('href="#apply"', 'href="agents.html#apply"')
 head = body[:body.index('</head>')].replace('<title>Agents | Forza Financial</title>', '<title>Compensation | Forza Financial</title>').replace(
     'content="Get Contracted with Forza Financial"', 'content="Commissions up to 150% across all 50 carriers"').replace(
     re.search(r'<meta name="description" content="[^"]*">', body).group(0),
@@ -270,7 +238,7 @@ comp = f'''{head}</head>
     <p class="lede rv">Top contract levels, money upfront and a full lineup of final expense, term life and IUL carriers behind you.</p>
     <div class="ctas rv">
       <a class="btn btn-red btn-lg mag" href="agents.html#apply">Get Contracted <span class="arr">→</span></a>
-      <a class="btn btn-ghost btn-lg" href="#earnings">Calculate your pay</a>
+      <a class="btn btn-ghost btn-lg" href="carriers.html">See our carriers</a>
     </div>
     <div class="comp-stats rv">
       <div><b>150%</b><span>Commission, up to</span></div>
@@ -292,7 +260,6 @@ comp = f'''{head}</head>
   </div>
 </section>
 
-{calc}
 
 <section class="comp-cta">
   <div class="wrap">
@@ -316,3 +283,83 @@ comp = f'''{head}</head>
 '''
 (SITE / "compensation.html").write_text(comp)
 print("wrote compensation.html")
+
+# ---------------------------------------------------------------- carriers.html (+ home logo strip)
+CARRIERS = [("aetna","Aetna"),("aflac","Aflac"),("american-amicable","American Amicable Group"),("americo","Americo"),("athene","Athene"),
+    ("corebridge","Corebridge Financial"),("ethos","Ethos"),("fg","F&amp;G Annuities &amp; Life"),("foresters","Foresters Financial"),("global-atlantic","Global Atlantic Financial Group"),
+    ("liberty-bankers","Liberty Bankers Insurance Group"),("lincoln","Lincoln Financial Group"),("mutual-of-omaha","Mutual of Omaha"),("royal-neighbors","Royal Neighbors of America"),("north-american","North American Company"),
+    ("transamerica","Transamerica"),("united-home-life","United Home Life Insurance Company"),("american-national","American National"),("national-life","National Life Group"),("nassau","Nassau"),("columbus-life","Columbus Life Insurance Company")]
+logo = lambda f, n: f'<img src="assets/carriers/{f}.webp" alt="{n}" decoding="async">'
+cards = "".join(f'<li class="carrier rv">{logo(f, n)}</li>' for f, n in CARRIERS)
+car_header = relink(cut('<header class="top"', '</header>')).replace(
+    '<a href="carriers.html">Carriers</a>', '<a href="carriers.html" aria-current="page">Carriers</a>')
+car_head = body[:body.index('</head>')].replace('<title>Agents | Forza Financial</title>', '<title>Carriers | Forza Financial</title>').replace(
+    'content="Get Contracted with Forza Financial"', 'content="Our Carriers | Forza Financial"').replace(
+    re.search(r'<meta name="description" content="[^"]*">', body).group(0),
+    '<meta name="description" content="Forza Financial works with top-rated life insurance carriers including Mutual of Omaha, Aetna, Americo, Transamerica, Lincoln Financial and more.">')
+carriers_page = f'''{car_head}</head>
+<body class="agents-page carriers-page">
+
+{car_header}
+
+<main>
+<section class="hero phero">
+  <div class="mesh" aria-hidden="true"><i class="m1"></i><i class="m2"></i></div>
+  <div class="hero-grain" aria-hidden="true"></div>
+  <div class="wrap phero-in">
+    <p class="eyebrow rv"><span class="dot"></span>Our carriers</p>
+    <h1 class="rv">Backed by <span class="metal">top-rated</span> carriers.</h1>
+    <p class="lede rv">We shop the companies families already trust to find the right final expense, term life and IUL coverage, and our agents get to write with all of them.</p>
+    <div class="ctas rv">
+      <a class="btn btn-red btn-lg mag" href="index.html#quote">Get My Free Quote <span class="arr">→</span></a>
+      <a class="btn btn-ghost btn-lg" href="agents.html#apply">Get Contracted</a>
+    </div>
+  </div>
+</section>
+
+<section class="carriers-sec">
+  <div class="wrap">
+    <div class="sec-head center"><p class="kicker rv">Carrier partners</p><h2 class="rv">The companies behind your coverage.</h2></div>
+    <ul class="carrier-grid">{cards}</ul>
+    <p class="fine-note rv">Products, rates and availability vary by carrier and state. Logos are trademarks of their respective owners and do not imply endorsement.</p>
+  </div>
+</section>
+
+<section class="comp-cta">
+  <div class="wrap">
+    <div class="comp-cta-in rv">
+      <h2>Write with all of them.</h2>
+      <p>Forza agents earn commissions up to 150% across our carriers.</p>
+      <a class="btn btn-red btn-lg mag" href="compensation.html">See compensation <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+{footer}
+
+<a class="m-cta" href="index.html#quote">Get My Free Quote</a>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
+'''
+(SITE / "carriers.html").write_text(carriers_page)
+print("wrote carriers.html")
+
+# Home page: logo strip after the "Who we are" section (between the markers below)
+strip_logos = "".join(logo(f, n) for f, n in CARRIERS)
+strip = f'''<!-- carriers-strip -->
+<section class="carrier-strip" aria-label="Our carriers">
+  <div class="wrap cs-head"><p class="kicker rv">Our carriers</p><a class="cs-link rv" href="carriers.html">See all carriers <span>→</span></a></div>
+  <div class="cs-marquee"><div class="cs-track">{strip_logos}<span aria-hidden="true" class="cs-dup">{strip_logos.replace('alt="', 'alt="" data-n="')}</span></div></div>
+</section>
+<!-- /carriers-strip -->'''
+home_now = (SITE / "index.html").read_text()
+if '<!-- carriers-strip -->' in home_now:
+    home_now = re.sub(r'<!-- carriers-strip -->.*?<!-- /carriers-strip -->', lambda m: strip, home_now, flags=re.S)
+else:
+    m = re.search(r'(<section[^>]*id="about".*?</section>\n)', home_now, re.S)
+    home_now = home_now[:m.end()] + '\n' + strip + '\n' + home_now[m.end():]
+(SITE / "index.html").write_text(home_now)
+print("updated home carrier strip")
